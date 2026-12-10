@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behind Every Smile · Story 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,500;0,700;1,500&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, honest, a graded reader for women learning English
+   IDEA: an illustrated story you can listen to, touch and practise with
+   PICTURE: the story's own painting, full width, title set into its lower edge
+   COLOUR and TYPE: deep navy + rose paper + burgundy + one gold accent; Lora titles, Crimson Text reading, Naskh for Arabic
+   LAYOUT: one reading column; sticky section bar; activities as calm cards below the story */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF8F5,#11182A);--paper:light-dark(#FFFFFF,#18213A);--ink:light-dark(#232329,#ECE7EA);
+ --muted:light-dark(#6B6670,#AAA3B2);--plum:light-dark(#8C1D40,#F08FAE);--deep:light-dark(#1B2A4A,#0B1120);
+ --lav:light-dark(#F6EEF1,#232C48);--line:light-dark(#EADFE4,#2C3654);--gold:#C9A15A;--ok:light-dark(#2E7D5B,#7FD3A8);--no:light-dark(#B23A48,#F08C98)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Crimson Text",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:flex-end;background:#1B2A4A center 25%/cover no-repeat;color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(27,42,74,0) 38%,rgba(27,42,74,.94))}
+.hero-in{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:0 20px 40px}
+.kick{font:600 14px/1 Lora,serif;color:#E8C27A;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero h1,.hero p{text-shadow:0 2px 14px rgba(10,15,30,.6)}
+.hero h1{font-size:clamp(34px,6.5vw,52px);margin:10px 0 12px}
+.hero p{margin:0;max-width:34em;color:#EDE6EC;font-size:19px;font-style:italic}
+.hero .brand{position:absolute;z-index:2;top:16px;left:16px;display:flex;align-items:center;gap:10px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.22em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero .brand i{width:40px;height:40px;border-radius:50%;background:#FBF8F5 var(--qimg) center/30px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font:600 14px/1 Lora,serif;padding:12px 14px;border-radius:22px;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--plum);color:var(--paper)}
+.bar{height:3px;background:var(--gold);width:0;transition:width .2s}
+main{max-width:760px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:40px;scroll-margin-top:64px}
+.aud{background:var(--lav);border-radius:14px;padding:14px 16px;margin:0 0 26px}
+.aud small{font:600 13px Lora,serif;color:var(--plum);display:block;margin-bottom:8px;letter-spacing:.04em}
+.aud audio{width:100%;height:44px}
+.spd{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}.spd span{font:600 13px Lora,serif;color:var(--muted);margin-right:4px}
+.spd button{border:1.5px solid var(--plum);background:transparent;color:var(--plum);border-radius:18px;padding:6px 12px;min-height:40px;font:600 14px Lora,serif;cursor:pointer}
+.spd button.on{background:var(--plum);color:var(--paper)}
+.hint{font-size:16px;color:var(--muted);font-style:italic;margin:0 0 18px}
+.story h3{font:600 13px/1 Lora,serif;color:var(--plum);letter-spacing:.08em;text-transform:uppercase;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+.story h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.story p{margin:0 0 .7em}
+.story p.drop::first-letter{float:left;font:700 64px/.8 Lora,serif;color:var(--plum);padding:6px 10px 0 0}
+.story p.quote{font-style:italic;border-left:3px solid var(--gold);padding-left:14px}
+.story figure{margin:28px -20px 8px}.story figure img{display:block;width:100%;height:auto}
+@media(min-width:800px){.story figure{margin:30px 0 8px}.story figure img{border-radius:12px}}
+.w{background:none;border:0;padding:0 1px;color:inherit;font:inherit;cursor:pointer;border-bottom:2px dotted var(--plum);border-radius:0}
+.w:hover{background:var(--lav)}
+.tip{visibility:hidden;position:fixed;z-index:20;left:50%;bottom:20px;transform:translate(-50%,160%);width:min(440px,calc(100% - 24px));background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:transform .25s}
+.tip.show{visibility:visible;transform:translate(-50%,0)}
+.tip b{font:700 20px Lora,serif;color:var(--gold)}.tip .en{margin:4px 0}.tip .ar{font:500 19px "Noto Naskh Arabic",serif;direction:rtl;text-align:right;color:#F6D6E2}
+.tip button{position:absolute;top:8px;right:8px;background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px;cursor:pointer}
+.heart{background:var(--deep);color:#fff;border-radius:14px;padding:22px 24px;margin:34px 0 14px}
+.heart small,.card small{font:600 13px Lora,serif;color:var(--gold);display:block;margin-bottom:6px}
+.heart p{font:italic 500 20px/1.45 Lora,serif;margin:0}
+.heart .ar{font:500 18px/1.8 "Noto Naskh Arabic",serif;font-style:normal;direction:rtl;text-align:right;color:#F6D6E2;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 16px}
+.card small{color:var(--plum)}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.flip{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:14px;min-height:92px;cursor:pointer;text-align:left}
+.flip b{font:700 18px Lora,serif;color:var(--ink);display:block}
+.flip span{font-size:16px;color:var(--muted)}.flip .ar{display:none;font:500 18px "Noto Naskh Arabic",serif;color:var(--plum);direction:rtl}
+.flip.open .ar{display:block}.flip.open .en2{display:none}
+.act h2{font-size:26px;margin-bottom:4px}.act .ins{color:var(--muted);font-style:italic;margin:0 0 16px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 14px}
+.q .qt{margin:0 0 12px}.q .qt i{color:var(--plum);font:600 15px Lora,serif;font-style:normal;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;font-size:18px}
+.opt:hover{border-color:var(--plum)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--paper))}
+.fb{margin:10px 0 0;font-size:17px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.score{display:flex;align-items:center;gap:16px;background:var(--lav);border-radius:14px;padding:16px 20px;margin:6px 0 10px}
+.score b{font:700 34px Lora,serif;color:var(--plum)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bank span{background:var(--lav);border:1px dashed var(--plum);border-radius:20px;padding:6px 14px;font:600 16px Lora,serif;color:var(--plum)}
+.gap{display:inline-block;width:min(11em,100%);padding:4px 8px;margin:2px 4px;border:0;border-bottom:2px solid var(--muted);background:var(--bg);font-size:18px;border-radius:6px 6px 0 0}
+.gap.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}.gap.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 10%,var(--paper))}
+ol.items{padding-left:1.4em;margin:0}ol.items li{margin:0 0 14px}
+.gram{background:var(--deep);color:#fff;border-radius:14px;padding:18px 22px;margin:0 0 16px}
+.gram b{color:var(--gold)}.gram p{margin:0 0 8px}.gram .ex{font:italic 500 18px Lora,serif;margin:0 0 4px}.gram .ex b{color:#F6D6E2}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{background:var(--plum);color:var(--paper);border:0;border-radius:24px;padding:12px 22px;min-height:46px;font:600 16px Lora,serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--plum);border:1.5px solid var(--plum)}
+.talk li{margin:0 0 10px}
+textarea{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--paper);font-size:18px;line-height:1.5;resize:vertical}
+.count{font-size:16px;color:var(--muted);margin-top:6px}.count.good{color:var(--ok)}
+footer{max-width:760px;margin:0 auto;padding:30px 20px 50px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
+/* sample */
+.view{display:none}.view.on{display:block}
+.top{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:6px 14px;background:var(--deep);font:600 15px Lora,serif}
+.top a{color:#F6D6E2;text-decoration:none;min-height:40px;display:flex;align-items:center}.top span{color:#C9CFE0;font-size:13px}
+#storyView nav{top:52px}
+.cov{background:#1B2A4A;color:#fff}
+.cov img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+.cov-in{width:100%;max-width:760px;margin:0 auto;padding:22px 22px 30px;text-align:center}
+.cov-in .kick{text-shadow:none}
+.cov-t{font:700 clamp(42px,10vw,72px)/1.02 Lora,serif;margin:10px 0 14px}.cov-t em{color:#E8C27A;font-style:italic;font-weight:500}
+.cov-s{font-size:20px;max-width:22em;color:#EDE6EC;margin:0}.cov-a{font:500 22px Lora,serif;margin:22px 0 0}
+.toc{display:grid;gap:12px}
+.tc{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:80px}
+.tc i{width:88px;height:88px;border-radius:10px;background:#1B2A4A center 25%/cover}
+.tc b{font:700 19px/1.2 Lora,serif;display:block}.tc small{font:600 13px Lora,serif;color:var(--plum)}
+.tc em{font:600 14px Lora,serif;font-style:normal;color:var(--plum);white-space:nowrap}
+.tc.lock{opacity:.6}.tc.lock em{color:var(--muted)}
+.cta{display:block;margin-top:18px;text-decoration:none;background:linear-gradient(135deg,#1B2A4A,#5A1A33);color:#fff;border-radius:14px;padding:20px 22px}
+.cta b{font:700 21px Lora,serif;color:#E8C27A;display:block;margin-bottom:4px}.cta span{color:#EDE6EC}.cta u{display:inline-block;margin-top:10px;font:600 16px Lora,serif;color:#fff}
+.sec{font:600 13px/1 Lora,serif;color:var(--plum);margin:34px 0 14px;display:flex;align-items:center;gap:12px;letter-spacing:.06em;text-transform:uppercase}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){body{font-size:18px}.hero{min-height:min(70vh,620px)}}
+</style></head><body>
+<header class="hero" style="background-image:url(s05_0.jpg)"><div class="brand"><i></i>QUEENSMILE<br>GRADED READERS</div>
+ <div class="hero-in"><div class="kick">BEHIND EVERY SMILE · STORY 05</div><h1>The Dress She Never Wore</h1><p>Some dreams are folded away, but never truly forgotten.</p></div></header>
+<nav><div class="in" id="nav"><a href="#read" data-s="read">Listen &amp; Read</a><a href="#words" data-s="words">Words</a><a href="#quiz" data-s="quiz">Quiz</a><a href="#vocab" data-s="vocab">Vocabulary</a><a href="#grammar" data-s="grammar">Grammar</a><a href="#write" data-s="write">Talk &amp; Write</a></div><div class="bar" id="bar"></div></nav>
+<main id="main"></main>
+<div class="tip" id="tip" role="dialog" aria-live="polite"><button id="tipx" aria-label="Close">×</button><b id="tw"></b><div class="en" id="ten"></div><div class="ar" id="tar" lang="ar"></div></div>
+<footer>QueenSmile Learning · <i>Behind Every Smile</i>, a QueenSmile Graded Reader (B1–B2) by Abeer Asiri. Your answers and writing stay on this device.</footer>
+<script>
+const MODE="story";
+const DATA={"story": {"n": 5, "title": "The Dress She Never Wore", "epi": "Some dreams are folded away, but never truly forgotten.", "secs": [{"h": "The Ivory Box", "p": ["“Please tell me you’re not throwing this away.”", "Farah stood beside her mother’s wardrobe, holding a large ivory-coloured box.", "Amal looked up from a pile of folded clothes. “Goodness! I’d forgotten that was there.”", "Inside lay a burgundy dress covered in intricate golden embroidery. Farah lifted it carefully and let the fabric unfold.", "“Where did you buy this?”", "“I didn’t. I made it.”", "Farah examined the delicate stitching. “You made this? The whole thing?”", "“Thirty-four years ago.”", "“When did you wear it?”", "Amal brushed a loose thread from the sleeve. “I never did.”"]}, {"h": "Thirty-four Years", "p": ["In her early twenties, Amal had dreamed of becoming a fashion designer. Her bedroom had been full of sketches, fabrics and unfinished ideas.", "At twenty-two, she entered a regional design competition and was chosen as a finalist. The burgundy dress was made for the final exhibition.", "A week before the event, her mother became seriously ill. Amal withdrew from the competition to care for her.", "Her mother recovered. The exhibition did not wait.", "Marriage, motherhood and a hundred other responsibilities slowly filled Amal’s days. She still sewed for her family, but her ambition quietly faded into the background.", "“Didn’t you ever want to try again?” Farah asked.", "“Many times,” Amal admitted. “But wanting something and finding the right moment are two different things.”", "That evening, Farah found an announcement online: an exhibition celebrating traditional craftsmanship and contemporary design.", "She showed it to her mother.", "Amal adjusted her glasses. “Independent designers?”", "“Yes.”", "“Of all ages?”", "“Of all ages.”", "Amal laughed. “Do they have a special category for grandmothers?”", "“Perhaps you could start one.”"]}, {"h": "A Crooked Seam", "p": ["Amal was reluctant. Fashion had changed. She worried that her techniques were outdated and that younger designers would find her work old-fashioned.", "Still, she agreed to submit three sketches.", "Two weeks later, an email confirmed her acceptance. Amal read it three times. Then she opened the cupboard where she kept her sewing materials.", "The weeks that followed were harder than Farah had imagined. One design looked beautiful on paper but was almost impossible to construct. Another needed fabric that was far too expensive.", "One evening, after fighting with a crooked seam, Amal pushed the sewing machine away.", "“Perhaps I should have left this dream in its box.”", "Farah picked up the unfinished garment. “Would you have said that to yourself thirty-four years ago?”", "Amal thought about it. “No. I would have removed the stitches and started again.”", "“Then what’s stopping you now?”", "Amal reached for her scissors. “Apparently, a very talkative daughter.”"]}, {"h": "The Exhibition", "p": ["Slowly, Amal completed a small collection of six designs that combined traditional embroidery with contemporary shapes.", "On the morning of the exhibition, Farah found her mother in front of the mirror. She was wearing the burgundy dress. She had altered it carefully to fit.", "“Well?” Amal asked.", "Farah smiled. “It was worth the wait.”", "At first, Amal felt out of place among the young designers. But as visitors began to examine her work, her nerves disappeared.", "A fashion student asked how she had created one of the complicated patterns. Amal took a small piece of fabric and demonstrated the stitch. Soon, a group of students had gathered around her. For twenty minutes, she taught them a technique she had learned from her own mother.", "Later, the owner of a boutique asked about buying two of her designs. Amal wrote down the woman’s details carefully. She was excited, but she knew that a business would need patience, planning and a great deal more learning.", "That night, Farah helped her unpack.", "“Shall I put the dress back in its box?”", "Amal shook her head. “Hang it with my other dresses.”", "Then she sat at her desk, opened a new sketchbook and began to draw.", "The empty box stayed on the floor.", "For the first time in thirty-four years, it had nothing left to protect."]}], "heartEn": "Postponing a dream does not mean abandoning it. Our responsibilities, experiences and challenges can enrich our abilities in unexpected ways. With patience, determination and a willingness to learn, we can discover new opportunities at different stages of life.", "heartAr": "تأجيل الحلم لا يعني التخلّي عنه؛ فمسؤولياتنا وتجاربنا وتحدّياتنا قد تُثري قدراتنا بطرق غير متوقَّعة. وبالصبر والعزيمة والرغبة في التعلّم نكتشف فرصًا جديدة في مراحل العمر المختلفة.", "q": "Can a postponed dream become more meaningful with time? What skills or experiences might help someone achieve an old ambition in a new way?", "words": [{"w": "ivory-coloured", "m": "creamy white", "a": "عاجيّ اللون"}, {"w": "intricate", "m": "having many small details", "a": "مُتقَن ودقيق التفاصيل"}, {"w": "unfold", "m": "to open something that was folded", "a": "يَنْفرِد، يَبسط"}, {"w": "stitching", "m": "the stitches on a piece of cloth", "a": "الدَّرْز، الغُرَز"}, {"w": "finalist", "m": "a person who reaches the final stage", "a": "متأهِّل للنهائي"}, {"w": "withdraw", "m": "to stop taking part", "a": "ينسحب"}, {"w": "ambition", "m": "a strong wish to achieve something", "a": "طموح"}, {"w": "craftsmanship", "m": "skill in making things by hand", "a": "حِرَفية، إتقان يدوي"}, {"w": "seam", "m": "a line where two pieces of cloth are sewn", "a": "دَرْز، خياطة"}, {"w": "reluctant", "m": "not wanting to do something", "a": "متردّد، غير راغب"}, {"w": "outdated", "m": "no longer modern", "a": "قديم، تجاوزه الزمن"}, {"w": "submit", "m": "to formally give something", "a": "يُقدِّم"}, {"w": "construct", "m": "to build or make something", "a": "يصنع، يبني"}, {"w": "garment", "m": "a piece of clothing", "a": "قطعة ملابس"}, {"w": "alter", "m": "to change something slightly", "a": "يُعدِّل"}, {"w": "demonstrate", "m": "to show how to do something", "a": "يُوضِّح عمليًا"}], "mcq": [{"q": "How long ago did Amal make the burgundy dress?", "o": ["fourteen years", "twenty-four years", "thirty-four years", "forty years"], "c": 2}, {"q": "Why did Amal withdraw from the competition?", "o": ["She was not ready.", "Her mother became seriously ill.", "She got married.", "The dress was not finished."], "c": 1}, {"q": "Who found the exhibition announcement?", "o": ["Amal", "A boutique owner", "Farah", "A fashion student"], "c": 2}, {"q": "What did Amal worry about?", "o": ["Her techniques were outdated.", "She had no fabric.", "She could not sew anymore.", "Farah would be embarrassed."], "c": 0}, {"q": "What happened at the exhibition?", "o": ["Nobody visited her stand.", "Students gathered to learn her technique.", "She won first prize.", "She sold all her designs."], "c": 1}, {"q": "Why does the empty box have “nothing left to protect”?", "o": ["The dress was sold.", "The dress is no longer hidden away.", "The dress was damaged.", "Farah took the dress."], "c": 1}], "vocab": {"bank": ["alter", "ambition", "demonstrate", "intricate", "outdated", "reluctant", "submit", "withdraw"], "s": ["Please ____ your application before Friday.", "My phone is so ____ that it can’t download new apps.", "She had to ____ from the race because of an injury.", "His ____ is to become a doctor.", "The carpet has an ____ pattern of flowers and birds.", "The tailor will ____ the dress so it fits you.", "Can you ____ how to use this machine?", "She was ____ to sing in front of strangers."], "a": ["submit", "outdated", "withdraw", "ambition", "intricate", "alter", "demonstrate", "reluctant"]}, "gram": {"t": "The third conditional", "x": "We use <b>if + past perfect, would have + past participle<\/b> to imagine a different past.", "ex": ["“<b>Would<\/b> you <b>have said<\/b> that to yourself thirty-four years ago?”", "If her mother <b>hadn’t become<\/b> ill, Amal <b>would have shown<\/b> her dress."], "items": [{"p": "If Farah ____ (not / find) the box, the dress would have stayed hidden.", "a": "hadn’t found"}, {"p": "If Amal had given up, she ____ (not / meet) the students.", "a": "wouldn’t have met"}, {"p": "She would have finished earlier if the fabric ____ (be) cheaper.", "a": "had been"}]}, "talk": ["Is there a dream you have postponed? What would help you start again?", "Is it ever too late to follow an ambition?", "How can family members encourage each other’s dreams?"], "write": "Write a short description (80–100 words) of the burgundy dress for the exhibition catalogue."}, "A": {"fig": ["s05_0.jpg", "s05_1.jpg", "s05_2.jpg", "s05_3.jpg"], "audio": "story05.mp3", "q": "q.png"}};
+const store={get(k,d){try{const v=localStorage.getItem('bes:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bes:'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=s=>esc(s).replace(/\*(.+?)\*/g,'<i>$1</i>');
+const pad=n=>String(n).padStart(2,'0');
+function wordRe(w){const t=w.split(' ').map(x=>{const s=x.length>6?x.slice(0,-2):x;return s.replace(/[-]/g,'[-\\s]?')+'\\w*'});return new RegExp('\\b('+t.join('\\s+')+')','i')}
+document.documentElement.style.setProperty('--qimg',`url(${DATA.A.q})`);
+const tip=document.getElementById('tip');
+document.getElementById('tipx').onclick=()=>tip.classList.remove('show');
+
+function storyHTML(s,base){
+  const used=new Set();
+  const body=s.secs.map((sec,si)=>{
+    const fig=si?`<figure><img loading="lazy" src="${DATA.A.fig[si]}" alt=""></figure>`:'';
+    const ps=sec.p.map((p,pi)=>{let h=md(p);
+      s.words.forEach((w,wi)=>{if(used.has(wi))return;const re=wordRe(w.w);if(re.test(h)){h=h.replace(re,`<button class="w" data-i="${wi}">$1</button>`);used.add(wi)}});
+      const q=/^\*[^*]+\*$/.test(p);return `<p class="${q?'quote':''}${!si&&!pi?' drop':''}">${h}</p>`}).join('');
+    return fig+`<h3>${esc(sec.h)}</h3>`+ps}).join('');
+  return `
+<section id="read">
+ <div class="aud"><small>LISTEN TO THE STORY</small><audio id="au" controls preload="metadata" src="${DATA.A.audio}"></audio>
+  <div class="spd"><span>Speed</span>${[0.75,0.9,1].map(r=>`<button data-r="${r}" class="${r==1?'on':''}">${r}×</button>`).join('')}</div></div>
+ <p class="hint">Tap any dotted word to see its meaning in English and Arabic.</p>
+ <div class="story">${body}</div>
+ <div class="heart"><small>THE HEART OF THE STORY</small><p>${esc(s.heartEn)}</p>${s.heartAr?`<p class="ar" lang="ar">${esc(s.heartAr)}</p>`:''}</div>
+ <div class="card"><small>A QUESTION TO REFLECT ON</small><div>${esc(s.q)}</div></div>
+</section>
+<section id="words" class="act"><h2>Words to Know</h2><p class="ins">Tap a card to see the Arabic meaning.</p>
+ <div class="glos">${s.words.map(w=>`<button class="flip"><b>${esc(w.w)}</b><span class="en2">${esc(w.m)}</span><span class="ar" lang="ar">${esc(w.a)}</span></button>`).join('')}</div></section>
+<section id="quiz" class="act"><h2>Reading Comprehension</h2><p class="ins">Choose the best answer. You will see right away if you are correct.</p>
+ <div class="score"><b id="qs">0/${s.mcq.length}</b><span id="qmsg">Answer all ${s.mcq.length} questions.</span></div>
+ ${s.mcq.map((m,i)=>`<div class="q"><p class="qt"><i>${i+1}</i>${esc(m.q)}</p><div class="opts">${m.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${'abcd'[j]}) ${esc(o)}</button>`).join('')}</div></div>`).join('')}
+ <div class="btns"><button class="btn ghost" id="qreset">Start again</button></div></section>
+<section id="vocab" class="act"><h2>Vocabulary in Use</h2><p class="ins">Type a word from the box in each gap, then press Check.</p>
+ <div class="bank">${s.vocab.bank.map(b=>`<span>${esc(b)}</span>`).join('')}</div>
+ <ol class="items">${s.vocab.s.map((t,i)=>`<li>${esc(t).replace('____',`<input class="gap" data-v="${i}" autocomplete="off" autocapitalize="off" aria-label="Gap ${i+1}">`)}</li>`).join('')}</ol>
+ <div class="btns"><button class="btn" id="vcheck">Check</button><button class="btn ghost" id="vshow">Show answers</button></div><p class="fb" id="vfb"></p></section>
+<section id="grammar" class="act"><h2>Grammar: ${esc(s.gram.t)}</h2><p class="ins">Read the rule, then complete the sentences.</p>
+ <div class="gram"><p>${s.gram.x}</p>${s.gram.ex.map(x=>`<p class="ex">${x}</p>`).join('')}</div>
+ <ol class="items">${s.gram.items.map((g,i)=>`<li>${esc(g.p).replace('____',`<input class="gap" data-g="${i}" autocomplete="off" autocapitalize="off" aria-label="Answer ${i+1}">`)}</li>`).join('')}</ol>
+ <div class="btns"><button class="btn" id="gcheck">Check</button><button class="btn ghost" id="gshow">Show answers</button></div><p class="fb" id="gfb"></p></section>
+<section id="write" class="act"><h2>Let’s Talk</h2><p class="ins">Discuss with a partner.</p><ul class="talk">${s.talk.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <h2 style="margin-top:28px">Write It</h2><p class="ins">${esc(s.write)}</p>
+ <textarea id="wbox" placeholder="Start writing here…" aria-label="Your writing"></textarea><div class="count" id="wcount">0 words · aim for 80–100</div></section>`}
+
+function navHTML(){return `<nav><div class="in" id="nav">${[['read','Listen & Read'],['words','Words'],['quiz','Quiz'],['vocab','Vocabulary'],['grammar','Grammar'],['write','Talk & Write']].map(([id,t])=>`<a href="#${id}" data-s="${id}">${t}</a>`).join('')}</div><div class="bar" id="bar"></div></nav>`}
+
+function wire(s,root){
+  const K='s'+s.n;
+  root.querySelectorAll('.w').forEach(b=>b.onclick=()=>{const w=s.words[+b.dataset.i];document.getElementById('tw').textContent=w.w;document.getElementById('ten').textContent=w.m;document.getElementById('tar').textContent=w.a;tip.classList.add('show')});
+  root.querySelectorAll('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+  const au=root.querySelector('#au');
+  root.querySelectorAll('.spd button').forEach(b=>b.onclick=()=>{au.playbackRate=+b.dataset.r;root.querySelectorAll('.spd button').forEach(x=>x.classList.toggle('on',x===b))});
+  // quiz
+  const res=store.get(K+':q',{});
+  const qs=root.querySelector('#qs'),qm=root.querySelector('#qmsg');
+  const upd=()=>{const k=Object.keys(res).length,c=Object.values(res).filter(Boolean).length;qs.textContent=`${c}/${s.mcq.length}`;
+    qm.textContent=k<s.mcq.length?`${s.mcq.length-k} question${s.mcq.length-k>1?'s':''} left.`:(c===s.mcq.length?'Perfect score. Well done!':'All answered. Review the red answers and try again.')};
+  const mark=(q,o)=>root.querySelectorAll(`.opt[data-q="${q}"]`).forEach(b=>{const j=+b.dataset.o;b.disabled=true;if(j===s.mcq[q].c)b.classList.add('ok');else if(j===o)b.classList.add('no')});
+  Object.entries(res).forEach(([q,v])=>mark(+q,v?s.mcq[q].c:-1));upd();
+  root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,o=+b.dataset.o;res[q]=o===s.mcq[q].c;mark(q,o);upd();store.set(K+':q',res)});
+  root.querySelector('#qreset').onclick=()=>{for(const k in res)delete res[k];store.set(K+':q',res);root.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});upd()};
+  const norm=x=>x.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  const check=(sel,ans,fb)=>{let k=0;const els=root.querySelectorAll(sel);els.forEach((el,i)=>{const ok=ans[i].split('/').map(norm).includes(norm(el.value));el.classList.toggle('ok',ok);el.classList.toggle('no',!ok&&el.value.trim()!=='');if(ok)k++});
+    const f=root.querySelector(fb);f.textContent=k===els.length?`All ${k} correct. Excellent!`:`${k} of ${els.length} correct. Try the others again.`;f.className='fb '+(k===els.length?'ok':'no')};
+  const show=(sel,ans)=>root.querySelectorAll(sel).forEach((el,i)=>{el.value=ans[i].split('/')[0];el.classList.add('ok');el.classList.remove('no')});
+  root.querySelector('#vcheck').onclick=()=>check('[data-v]',s.vocab.a,'#vfb');
+  root.querySelector('#vshow').onclick=()=>show('[data-v]',s.vocab.a);
+  const ga=s.gram.items.map(g=>g.a);
+  root.querySelector('#gcheck').onclick=()=>check('[data-g]',ga,'#gfb');
+  root.querySelector('#gshow').onclick=()=>show('[data-g]',ga);
+  const wb=root.querySelector('#wbox'),wc=root.querySelector('#wcount');wb.value=store.get(K+':w','');
+  const cnt=()=>{const n=(wb.value.match(/\S+/g)||[]).length;wc.textContent=`${n} words · aim for 80–100`;wc.classList.toggle('good',n>=80)};cnt();
+  wb.oninput=()=>{store.set(K+':w',wb.value);cnt()};
+  // nav highlight + progress
+  const links=[...root.querySelectorAll('nav a')],bar=root.querySelector('#bar');
+  const secs=links.map(a=>root.querySelector('#'+a.dataset.s));
+  links.forEach(a=>a.onclick=e=>{e.preventDefault();root.querySelector('#'+a.dataset.s).scrollIntoView({behavior:'smooth'})});
+  const onScroll=()=>{if(!root.offsetParent&&MODE==='sample')return;let cur=0;secs.forEach((sc,i)=>{if(sc.getBoundingClientRect().top<120)cur=i});
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));const h=document.documentElement;bar.style.width=Math.min(100,100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+
+if(MODE==='story'){
+  const s=DATA.story;
+  document.getElementById('main').innerHTML=storyHTML(s,'');
+  wire(s,document.body);
+}else{
+  const s=DATA.story;
+  document.getElementById('toc').innerHTML=DATA.toc.map(t=>t.n===1
+    ?`<a class="tc" href="#story"><i style="background-image:url(${DATA.A.thumbs[t.n-1]})"></i><span><small>STORY ${pad(t.n)} · FREE</small><b>${esc(t.title)}</b></span><em>Read →</em></a>`
+    :`<div class="tc lock"><i style="background-image:url(${DATA.A.thumbs[t.n-1]})"></i><span><small>STORY ${pad(t.n)}</small><b>${esc(t.title)}</b></span><em>Full edition</em></div>`).join('');
+  const sv=document.getElementById('storyView');
+  sv.insertAdjacentHTML('beforeend',`<header class="hero" style="background-image:url(${DATA.A.fig[0]})"><div class="hero-in"><div class="kick">BEHIND EVERY SMILE · STORY 01</div><h1>${esc(s.title)}</h1><p>${esc(s.epi)}</p></div></header>${navHTML()}<main>${storyHTML(s,'')}
+   <a class="cta" href="${DATA.shop}" target="_blank" rel="noopener"><b>Enjoyed Story 1?</b><span>The full edition has twelve illustrated stories, narration for every story, 192 key words with Arabic translations and activities after every story.</span><br><u>Get the full book from QueenSmile Academy →</u></a></main>`);
+  wire(s,sv);
+  const route=()=>{const st=location.hash==='#story'||['#read','#words','#quiz','#vocab','#grammar','#write'].includes(location.hash);
+    document.getElementById('home').classList.toggle('on',!st);sv.classList.toggle('on',st);if(location.hash==='#story'||location.hash===''||location.hash==='#home')scrollTo(0,0)};
+  addEventListener('hashchange',route);route();
+}
+</script>
+</body></html>
