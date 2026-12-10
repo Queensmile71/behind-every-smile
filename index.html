@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Behind Every Smile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@500;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, tender literary reader — calm pages, generous air
+   IDEA: an illustrated story book you hold, with a teacher's margin notes
+   PICTURE: the painted cover and each story's opening illustration, large
+   COLOUR and TYPE: navy ink, burgundy accent, soft gold; Lora + Montserrat labels, Noto Naskh for Arabic
+   LAYOUT: library shelf of 12 stories → one reading column with tabs for Story / Notes / Activities */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8f5,#11182a);--paper:light-dark(#ffffff,#18213a);--ink:light-dark(#232329,#ece7ea);
+ --soft:light-dark(#6b6670,#aaa3b2);--navy:light-dark(#1b2a4a,#c9d3ec);--bur:light-dark(#8c1d40,#f08fae);
+ --gold:light-dark(#a9812f,#d9b56a);--rose:light-dark(#f6eef1,#232c48);--line:light-dark(#eadfe4,#2c3654);
+ --ok:light-dark(#1f7a4d,#6fd3a0);--no:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Lora,"Palatino Linotype",Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.lab{font:600 12px Montserrat,system-ui,sans-serif;color:var(--gold);letter-spacing:.08em}
+.ar{font-family:"Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;direction:rtl;text-align:right}
+a{color:var(--bur)}
+:focus-visible{outline:2px solid var(--bur);outline-offset:2px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar img{width:30px;height:30px}
+.bar b{font:600 15px Lora,serif;color:var(--navy);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font:600 14px Montserrat,system-ui,sans-serif;text-decoration:none;color:var(--navy)}
+.btn.main{background:var(--bur);border-color:var(--bur);color:#fff}
+.icon{width:44px;padding:0}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,64px);align-items:center;max-width:1180px;margin:auto;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+.hero .cover{border-radius:6px;box-shadow:0 18px 40px -18px rgba(27,42,74,.55);transform:rotate(-1.2deg)}
+.hero h1{font:500 clamp(36px,5.5vw,54px)/1.05 Lora,serif;color:var(--navy);margin:10px 0 14px;text-wrap:balance}
+.hero p{color:var(--soft);max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font:500 13px Montserrat,sans-serif;color:var(--soft)}
+.prog{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:18px;max-width:340px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.shelf{max-width:1180px;margin:auto;padding:8px max(5vw,16px) 40px}
+.shelf h2,.sec h2{font:500 30px/1.15 Lora,serif;color:var(--navy);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card img{width:100%;height:auto}
+.card div{padding:14px 16px 16px}
+.card h3{font:500 19px/1.25 Lora,serif;color:var(--navy);margin:4px 0 6px}
+.card p{font-size:14px;line-height:1.5;color:var(--soft);margin:0;font-style:italic}
+.done{float:right;font:600 11px Montserrat,sans-serif;color:var(--ok)}
+.sec{max-width:760px;margin:auto;padding:28px max(5vw,16px)}
+.sec p{margin:0 0 .9em}
+.foot{text-align:center;padding:30px 16px 50px;color:var(--soft);font-size:14px}
+.foot img{width:220px;margin:0 auto 10px;background:#fff;border-radius:8px;padding:8px}
+
+/* story */
+.opener{position:relative;max-width:1180px;margin:0 auto}
+.opener img{width:100%;height:auto}
+.opener .cap{background:#1b2a4a;color:#fff;text-align:center;padding:26px 20px 30px}
+.opener h1{font:500 clamp(30px,5vw,46px)/1.1 Lora,serif;margin:8px 0 10px;text-wrap:balance}
+.opener .epi{font-style:italic;color:#e3d8de;max-width:34em;margin:auto}
+.tabs{position:sticky;top:61px;z-index:10;display:flex;justify-content:center;gap:6px;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:none;cursor:pointer;font:600 14px Montserrat,sans-serif;color:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--navy);color:var(--bg)}
+.col{max-width:700px;margin:auto;padding:26px max(5vw,18px) 40px}
+.col.big{font-size:20px}
+.col h3{font:600 13px Montserrat,sans-serif;color:var(--bur);letter-spacing:.06em;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+.col h3::after{content:"";flex:1;border-top:1px solid var(--line)}
+.col p{margin:0 0 .75em}
+.col figure{margin:26px auto 8px;width:min(100%,560px)}
+.col figure img{border-radius:6px}
+.drop::first-letter{float:left;font:500 3.6em/.85 Lora,serif;color:var(--bur);padding:6px 8px 0 0}
+.quote{font-style:italic;border-left:3px solid var(--gold);padding-left:14px;color:var(--soft)}
+.w{background:none;border:0;padding:0;border-bottom:2px dotted var(--gold);cursor:pointer;font:inherit;color:inherit}
+.tip{position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);width:min(92vw,440px);background:var(--navy);color:var(--bg);border-radius:14px;padding:14px 18px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:none}
+.tip.on{display:block}
+.tip b{font:600 18px Lora,serif}.tip .ar{font-size:20px;margin-top:4px}
+.tip button{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;font-size:22px;width:44px;height:44px;cursor:pointer}
+.listen{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:grid;gap:6px}.listen audio{width:100%}.listen .lab{font:600 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.hint{font:500 13px Montserrat,sans-serif;color:var(--soft);text-align:center;margin-bottom:14px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:34px}
+
+/* notes */
+.heart{background:#1b2a4a;color:#fff;border-radius:10px;padding:22px 24px;margin-bottom:18px}
+.heart p{font-style:italic;font-size:19px;margin:8px 0 12px}
+.heart .ar{font-style:normal;font-size:19px;line-height:1.9;color:#e9e2ea;border-top:1px solid rgba(255,255,255,.2);padding-top:12px}
+.refl{background:var(--rose);border-left:4px solid var(--bur);border-radius:6px;padding:16px 20px;margin-bottom:18px}
+.refl .lab{color:var(--bur)}
+.words{display:grid;gap:8px}
+.wc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+.wc b{color:var(--navy)}.wc span{font-size:15px;color:var(--soft)}.wc .ar{grid-row:span 2;align-self:center;font-size:19px;color:var(--bur)}
+
+/* activities */
+.act{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 20px;margin-bottom:18px}
+.act h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 15px Montserrat,sans-serif;color:var(--navy)}
+.act h4 i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bur);color:#fff;font-size:13px}
+.qn{margin:16px 0 8px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{min-height:44px;text-align:left;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.35}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,transparent)}
+.score{font:600 14px Montserrat,sans-serif;color:var(--bur);margin-top:12px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bank span{font:600 13px Montserrat,sans-serif;color:var(--bur);border:1px dashed var(--bur);border-radius:999px;padding:5px 12px}
+.ln{margin:10px 0;line-height:2.2}
+select,input[type=text],textarea{font:16px Lora,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:40px}
+select.ok,input.ok{border-color:var(--ok);box-shadow:0 0 0 2px color-mix(in srgb,var(--ok) 30%,transparent)}
+select.no,input.no{border-color:var(--no);box-shadow:0 0 0 2px color-mix(in srgb,var(--no) 30%,transparent)}
+.fix{font:500 13px Montserrat,sans-serif;color:var(--ok);margin-inline-start:6px}
+.gbox{background:var(--rose);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+.gbox b{color:var(--bur)}
+textarea{width:100%;min-height:150px;line-height:1.6}
+.cnt{font:500 13px Montserrat,sans-serif;color:var(--soft);margin-top:6px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero .cover{max-width:300px;margin:auto}.tabs{top:61px}.tabs button{padding:0 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><img src="q.png" alt=""><b id="bt">Behind Every Smile</b><button class="btn icon" id="fs" title="Text size" aria-label="Change text size">Aa</button><a class="btn" href="#home" id="hb">Stories</a></header>
+<main id="app"><p class="sec">Loading…</p></main>
+<div class="tip" id="tip" role="dialog" aria-live="polite"><button aria-label="Close" id="tx">×</button><b id="tw"></b><div id="tm"></div><div class="ar" id="ta"></div></div>
+<script>
+{
+const app=document.getElementById('app'),tip=document.getElementById('tip');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*(.+?)\*/g,'<i>$1</i>');
+const store={get(k,d){try{const v=localStorage.getItem('bes_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bes_'+k,JSON.stringify(v))}catch(e){}}};
+let S=[],big=store.get('big',false);
+const NOAUDIO=[];
+const pad=n=>String(n).padStart(2,'0');
+
+function home(){
+  const done=store.get('done',{});const n=Object.keys(done).length;
+  app.innerHTML=`<section class="hero"><img class="cover" src="cover.jpg" alt="Cover of Behind Every Smile">
+  <div><div class="lab">QueenSmile Graded Readers · B1–B2</div><h1>Behind Every Smile</h1>
+  <p>Twelve heartwarming stories of strength, kindness and hidden journeys. Read each story, tap the dotted words for their meaning in English and Arabic, then try the activities.</p>
+  <div class="row"><a class="btn main" href="#story-${pad(store.get('last',1))}">${n?'Continue reading':'Start reading'}</a><a class="btn" href="#note">A note to the reader</a></div>
+  <div class="meta"><span>By Abeer Asiri</span><span>12 stories</span><span>192 key words</span><span>${n} of 12 completed</span></div>
+  <div class="prog"><i style="width:${n/12*100}%"></i></div></div></section>
+  <section class="shelf"><h2>Twelve stories</h2><div class="grid">${S.map(s=>`<a class="card" href="#story-${pad(s.n)}"><img loading="lazy" src="s${pad(s.n)}_0.jpg" alt=""><div><span class="lab">STORY ${pad(s.n)}</span>${done[s.n]?`<span class="done">✓ ${done[s.n]}</span>`:''}<h3>${esc(s.title)}</h3><p>${esc(s.epi)}</p></div></a>`).join('')}</div></section>
+  <section class="sec" id="note"><h2>A note to the reader</h2>
+  <p>We see smiles every day — at family gatherings, in classrooms, in supermarket queues and across the street. We rarely stop to wonder what lies behind them.</p>
+  <p>The twelve women in these pages are ordinary. Yet each of them carries a hidden journey — of loss, patience, forgiveness, courage or simple self-acceptance. None of them is perfect, and that is exactly why we recognise ourselves in them.</p>
+  <p>I hope these stories slow you down, and remind you to look twice, listen longer and ask one more question before you decide you understand someone. Most of all, I hope you close this book a little kinder — to others, and to yourself.</p>
+  <p><i>— Abeer Asiri</i></p></section>
+  <section class="sec"><h2>About the author</h2><p>Abeer Asiri is a Saudi English language teacher who has been helping learners find their voice in English since 1995. She is the founder of QueenSmile Learning, which creates books, activities and learning materials that help students read, think and speak with confidence. <i>Behind Every Smile</i> follows her earlier collection, <i>Age Is Just a Number</i>.</p></section>
+  <footer class="foot"><img src="logo.png" alt="QueenSmile Graded Readers">© 2026 Abeer Asiri · QueenSmile Learning</footer>`;
+  document.getElementById('bt').textContent='Behind Every Smile';
+  if(location.hash==='#note')document.getElementById('note').scrollIntoView();else scrollTo(0,0);
+}
+
+function wordRe(w){const t=w.split(' ').map(x=>{const s=x.length>6?x.slice(0,-2):x;return s.replace(/[-]/g,'[-\\s]?')+'\\w*'});return new RegExp('\\b('+t.join('\\s+')+')','i')}
+function storyBody(s){
+  const used=new Set();
+  return s.secs.map((sec,si)=>{
+    const fig=si?`<figure><img loading="lazy" src="s${pad(s.n)}_${si}.jpg" alt=""></figure>`:'';
+    const ps=sec.p.map((p,pi)=>{
+      let h=md(p);
+      s.words.forEach((w,wi)=>{if(used.has(wi))return;const re=wordRe(w.w);if(re.test(h)){h=h.replace(re,`<button class="w" data-i="${wi}">$1</button>`);used.add(wi)}});
+      const q=/^\*[^*]+\*$/.test(p);
+      return `<p class="${q?'quote':''}${!si&&!pi?' drop':''}">${h}</p>`}).join('');
+    return fig+`<h3>${esc(sec.h)}</h3>`+ps}).join('');
+}
+
+function story(n,tab){
+  const s=S[n-1];if(!s)return home();
+  store.set('last',n);
+  document.getElementById('bt').textContent=`${pad(n)} · ${s.title}`;
+  const prev=n>1?`<a class="btn" href="#story-${pad(n-1)}">← Story ${pad(n-1)}</a>`:'<span></span>';
+  const next=n<12?`<a class="btn main" href="#story-${pad(n+1)}">Story ${pad(n+1)} →</a>`:'<a class="btn main" href="#home">All stories</a>';
+  app.innerHTML=`<section class="opener"><img src="s${pad(n)}_0.jpg" alt=""><div class="cap"><div class="lab">STORY ${pad(n)}</div><h1>${esc(s.title)}</h1><p class="epi">${esc(s.epi)}</p></div></section>
+  <nav class="tabs" role="tablist">${['Story','Notes','Activities'].map((t,i)=>`<button role="tab" data-t="${i}" aria-selected="${i===tab}">${t}</button>`).join('')}</nav>
+  <div class="col${big?' big':''}" id="pane"></div>`;
+  const pane=document.getElementById('pane');
+  const show=t=>{tip.classList.remove('on');app.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));
+    pane.innerHTML=(t==0?`${NOAUDIO.includes(n)?'':`<div class="listen"><span class="lab">Listen to the story</span><audio controls preload="none" src="story${pad(n)}.mp3"></audio></div>`}<p class="hint">Tap a dotted word to see its meaning.</p>${storyBody(s)}<div class="nav">${prev}<button class="btn main" data-go="1">Reader notes →</button></div>`
+      :t==1?notes(s)+`<div class="nav"><button class="btn" data-go="0">← Story</button><button class="btn main" data-go="2">Activities →</button></div>`
+      :acts(s)+`<div class="nav">${prev}${next}</div>`);
+    if(t==2)wire(s);
+    pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(+b.dataset.go);app.querySelector('.tabs').scrollIntoView({behavior:'smooth'})});
+    pane.querySelectorAll('.w').forEach(b=>b.onclick=()=>{const w=s.words[b.dataset.i];document.getElementById('tw').textContent=w.w;document.getElementById('tm').textContent=w.m;document.getElementById('ta').textContent=w.a;tip.classList.add('on')});
+  };
+  app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.t));
+  show(tab);scrollTo(0,0);
+}
+
+function notes(s){return `<div class="heart"><div class="lab">The heart of the story</div><p>${esc(s.heartEn)}</p><div class="ar">${esc(s.heartAr)}</div></div>
+ <div class="refl"><div class="lab">A question to reflect on</div><p style="margin:6px 0 0">${esc(s.q)}</p></div>
+ <h3>Words to know</h3><div class="words">${s.words.map(w=>`<div class="wc"><b>${esc(w.w)}</b><div class="ar">${esc(w.a)}</div><span>${esc(w.m)}</span></div>`).join('')}</div>`}
+
+function acts(s){
+  const L='abcd';
+  return `<div class="act" id="A"><h4><i>A</i>Reading comprehension</h4>${s.mcq.map((m,qi)=>`<div class="qn">${qi+1}. ${esc(m.q)}</div><div class="opts">${m.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${L[oi]}) ${esc(o)}</button>`).join('')}</div>`).join('')}<div class="score" id="sa"></div></div>
+  <div class="act"><h4><i>B</i>Vocabulary in use</h4><div class="bank">${s.vocab.bank.map(b=>`<span>${esc(b)}</span>`).join('')}</div>
+   ${s.vocab.s.map((t,i)=>`<div class="ln">${i+1}. ${esc(t).replace('____',`<select data-v="${i}" aria-label="Blank ${i+1}"><option value="">choose…</option>${s.vocab.bank.map(b=>`<option>${esc(b)}</option>`).join('')}</select>`)}</div>`).join('')}
+   <button class="btn main" id="cb">Check</button><div class="score" id="sb"></div></div>
+  <div class="act"><h4><i>C</i>Grammar focus: ${esc(s.gram.t)}</h4><div class="gbox"><p style="margin:0 0 6px">${s.gram.x}</p>${s.gram.ex.map(x=>`<p style="margin:0"><i>${x}</i></p>`).join('')}</div>
+   ${s.gram.items.map((g,i)=>`<div class="ln">${i+1}. ${esc(g.p).replace('____',`<input type="text" data-g="${i}" size="14" autocomplete="off" aria-label="Answer ${i+1}">`)}</div>`).join('')}
+   <button class="btn main" id="cg">Check</button><div class="score" id="sg"></div></div>
+  <div class="act"><h4><i>D</i>Let’s talk</h4><ul>${s.talk.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div class="act"><h4><i>E</i>Write it</h4><p>${esc(s.write)}</p><textarea id="wr" placeholder="Write here… (saved on this device)"></textarea><div class="cnt" id="wc">0 words</div></div>`}
+
+function wire(s){
+  const res=store.get('r'+s.n,{a:{},b:0,g:0});const save=()=>{store.set('r'+s.n,res);const d=store.get('done',{});
+    const got=Object.values(res.a).filter(Boolean).length+res.b+res.g;if(Object.keys(res.a).length===s.mcq.length){d[s.n]=`${got}/${s.mcq.length+s.vocab.s.length+s.gram.items.length}`;store.set('done',d)}};
+  const sa=document.getElementById('sa');
+  const upd=()=>{const k=Object.keys(res.a).length;sa.textContent=k?`${Object.values(res.a).filter(Boolean).length} / ${s.mcq.length} correct`+(k<s.mcq.length?' so far':''):''};
+  const mark=(qi,oi)=>{document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{const o=+b.dataset.o;b.disabled=true;if(o===s.mcq[qi].c)b.classList.add('ok');else if(o===oi)b.classList.add('no')})};
+  Object.entries(res.a).forEach(([q,v])=>mark(+q,v?s.mcq[q].c:-1));upd();
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,o=+b.dataset.o;res.a[q]=o===s.mcq[q].c;mark(q,o);upd();save()});
+  document.getElementById('cb').onclick=()=>{let k=0;document.querySelectorAll('[data-v]').forEach(el=>{const i=+el.dataset.v,ok=el.value.toLowerCase()===s.vocab.a[i].toLowerCase();el.className=ok?'ok':'no';if(ok)k++});
+    res.b=k;document.getElementById('sb').textContent=`${k} / ${s.vocab.s.length} correct`+(k<s.vocab.s.length?' — try again':' — well done!');save()};
+  const norm=x=>x.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
+  document.getElementById('cg').onclick=()=>{let k=0;document.querySelectorAll('[data-g]').forEach(el=>{const i=+el.dataset.g,alts=s.gram.items[i].a.split('/').map(norm),ok=alts.includes(norm(el.value)) || norm(el.value)===norm(s.gram.items[i].a);
+    el.className=ok?'ok':'no';el.nextElementSibling?.classList.contains('fix')&&el.nextElementSibling.remove();if(ok)k++;else if(el.value.trim())el.insertAdjacentHTML('afterend',`<span class="fix">${esc(s.gram.items[i].a)}</span>`)});
+    res.g=k;document.getElementById('sg').textContent=`${k} / ${s.gram.items.length} correct`;save()};
+  const wr=document.getElementById('wr'),wc=document.getElementById('wc');wr.value=store.get('w'+s.n,'');
+  const cnt=()=>{const n=(wr.value.match(/\S+/g)||[]).length;wc.textContent=`${n} words`+(n>=80&&n<=100?' ✓':' · aim for 80–100')};cnt();
+  wr.oninput=()=>{store.set('w'+s.n,wr.value);cnt()};
+}
+
+function route(){tip.classList.remove('on');const m=location.hash.match(/^#story-(\d\d)$/);if(m)story(+m[1],0);else home()}
+document.getElementById('tx').onclick=()=>tip.classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.classList.remove('on')});
+document.getElementById('fs').onclick=()=>{big=!big;store.set('big',big);document.getElementById('pane')?.classList.toggle('big',big)};
+addEventListener('hashchange',route);
+fetch('stories.json').then(r=>r.json()).then(d=>{S=d;route()}).catch(()=>{app.innerHTML='<p class="sec">Sorry — the stories could not load. Please refresh the page.</p>'});
+}
+</script>
+</body>
+</html>
